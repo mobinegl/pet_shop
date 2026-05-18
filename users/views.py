@@ -1,0 +1,289 @@
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login, logout
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .models import Profile
+import shop
+from .forms import UserProfileForm, MobileForm, OTPVerificationForm, SupportForm, TicketForm
+from .models import *
+from shop.models import *
+from .utils import *
+import random
+from django.http import JsonResponse
+from django.views.decorators.cache import never_cache
+from django.urls import reverse
+import logging
+
+# from payments.models import *
+
+logger = logging.getLogger(__name__)
+
+
+@never_cache
+def index(request):
+    products = Product.objects.all()
+
+    if request.method == "POST":
+        print("okkkk")
+        form = SupportForm(request.POST)
+        if form.is_valid():
+            print("oooookk")
+            form.save()
+            print("okkkk1")
+            messages.success(request, "پیام شما با موفقیت ارسال شد ✅")
+            print("okkkk2")
+            return redirect('index')
+    else:
+        form = SupportForm()
+        print("error")
+
+    context = {
+
+        "form": form,
+        'page_obj': products
+    }
+    return render(request, "index.html", context)
+
+
+@never_cache
+def login_view(request):
+    # ✅ اگر کاربر لاگین هست، نذار برگرده به صفحه ثبت‌نام
+    if request.user.is_authenticated:
+        return redirect("users:dashboard")
+
+    pending_user_id = request.session.get("pending_user_id")
+
+    # --- Step 2: OTP ---
+    if pending_user_id:
+        user = User.objects.filter(id=pending_user_id).first()
+        if not user:
+            request.session.pop("pending_user_id", None)
+            return render(request, "login.html", {"form": MobileForm(), "step": "mobile"})
+
+        latest_otp = PhoneOTP.objects.filter(user=user, is_used=False).order_by("-created_at").first()
+
+        if not latest_otp or latest_otp.is_expired():
+            request.session.pop("pending_user_id", None)
+            return render(request, "login.html", {"form": MobileForm(), "step": "mobile"})
+
+        cooldown_seconds = int(
+            (latest_otp.created_at + timedelta(minutes=1) - timezone.now()).total_seconds()
+        )
+        cooldown_seconds = max(0, cooldown_seconds)
+
+        if request.method == "POST":
+            # --- Resend OTP ---
+            if "resend" in request.POST or "resend_otp" in request.POST:
+                latest = PhoneOTP.objects.filter(user=user, is_used=False).order_by("-created_at").first()
+                if latest and not latest.is_expired():
+                    remaining = int(
+                        (latest.created_at + timedelta(minutes=1) - timezone.now()).total_seconds()
+                    )
+                    remaining = max(0, remaining)
+                    messages.info(request, f"کد قبلی هنوز معتبر است. لطفاً {remaining} ثانیه صبر کنید.")
+                    return redirect("users:login")
+
+                # باطل کردن کدهای قبلی و ساخت جدید
+                PhoneOTP.objects.filter(user=user, is_used=False).update(is_used=True)
+                otp_code = f"{random.randint(0, 999999):06d}"
+                try:
+                    PhoneOTP.objects.create(user=user, otp=otp_code)
+                    send_otp_code(user.mobile, otp_code)
+                    messages.success(request, "کد جدید ارسال شد.")
+                except Exception as e:
+                    logger.exception("Failed to send OTP to %s: %s", user.mobile, e)
+                    messages.error(request, "ارسال کد با خطا مواجه شد. لطفاً بعداً تلاش کنید.")
+
+                return redirect("users:login")
+
+            # --- Verify OTP ---
+            form = OTPVerificationForm(request.POST)
+            if form.is_valid():
+                otp_entered = form.cleaned_data["otp"]
+                otp_obj = PhoneOTP.objects.filter(user=user, is_used=False).order_by("-created_at").first()
+
+                if not otp_obj:
+                    messages.error(request, "کدی برای این شماره ارسال نشده است.")
+                    return redirect("users:login")
+
+                if otp_obj.is_expired():
+                    otp_obj.is_used = True
+                    otp_obj.save(update_fields=["is_used"])
+                    request.session.pop("pending_user_id", None)
+                    messages.error(request, "کد تایید منقضی شده است. لطفاً دوباره شماره خود را وارد کنید.")
+                    return redirect("users:login")
+
+                if otp_obj.otp == otp_entered:
+                    otp_obj.is_used = True
+                    otp_obj.save(update_fields=["is_used"])
+                    user.is_active = True
+                    if hasattr(user, "is_verified"):
+                        user.is_verified = True
+                        user.save(update_fields=["is_active", "is_verified"])
+                    else:
+                        user.save(update_fields=["is_active"])
+
+                    request.session.pop("pending_user_id", None)
+                    login(request, user)
+                    return redirect("users:dashboard")
+
+                messages.error(request, "کد وارد شده اشتباه است.")
+                return redirect("users:login")
+
+        # --- GET نمایش فرم OTP ---
+        return render(request, "login.html", {
+            "form": OTPVerificationForm(),
+            "step": "otp",
+            "mobile": user.mobile,
+            "cooldown_seconds": cooldown_seconds,
+        })
+
+    # --- Step 1: دریافت موبایل ---
+    if request.method == "POST":
+        form = MobileForm(request.POST)
+        if form.is_valid():
+            mobile = form.cleaned_data["mobile"]
+            user, _ = User.objects.get_or_create(mobile=mobile, defaults={"is_active": False})
+
+            otp_obj = PhoneOTP.objects.filter(user=user, is_used=False).order_by("-created_at").first()
+            if otp_obj and not otp_obj.is_expired():
+                messages.info(request, "کد قبلی هنوز معتبر است.")
+                request.session["pending_user_id"] = user.id
+                return redirect("users:login")
+
+            else:
+                PhoneOTP.objects.filter(user=user, is_used=False).update(is_used=True)
+                otp_code = f"{random.randint(0, 999999):06d}"
+                try:
+                    PhoneOTP.objects.create(user=user, otp=otp_code)
+                    send_otp_code(mobile, otp_code)
+                    messages.success(request, "کد تایید ارسال شد.")
+                except Exception as e:
+                    logger.exception("Failed to send OTP to %s: %s", mobile, e)
+                    messages.error(request, "ارسال کد با خطا مواجه شد. لطفاً بعداً دوباره تلاش کنید.")
+                    return redirect("users:login")
+
+                request.session["pending_user_id"] = user.id
+                return redirect("users:login")
+
+    else:
+        form = MobileForm()
+
+    return render(request, "login.html", {"form": form, "step": "mobile"})
+
+
+@login_required(login_url='users:login')
+def dashboard_view(request):
+    user = request.user
+
+    # فرم‌ها را ابتدا مقداردهی می‌کنیم
+    profile_form = UserProfileForm(instance=user)
+    support_form = SupportForm()
+
+    if request.method == "POST":
+        # تشخیص اینکه کدام فرم ارسال شده
+        if 'profile_submit' in request.POST:
+            profile_form = UserProfileForm(request.POST, request.FILES, instance=user)
+            if profile_form.is_valid():
+                profile_form.save()
+                messages.success(request, "پروفایل با موفقیت به‌روزرسانی شد ✅")
+                return redirect("users:dashboard")
+            else:
+                messages.error(request, "لطفاً اطلاعات معتبر وارد کنید.")
+
+        elif request.POST.get('form_type') == 'support':
+            print("ok")
+            support_form = SupportForm(request.POST)
+            if support_form.is_valid():
+                print("ok2")
+                support_form.save()
+                messages.success(request, "تیکت پشتیبانی با موفقیت ارسال شد ✅")
+                return redirect("users:dashboard")
+            else:
+                messages.error(request, "لطفاً اطلاعات معتبر برای تیکت وارد کنید.")
+                print("ok3")
+
+    print("amk")
+
+    return render(request, "dashbord.html", {
+        "form": profile_form,
+        "support_form": support_form
+    })
+
+
+# def support(request):
+#     if request.method == "POST":
+#         form = SupportForm(request.POST)
+#         if form.is_valid():
+#             ticket = form.save(commit=False)
+#             ticket.user = request.user
+#             ticket.save()
+#
+#             # پاسخ مخصوص AJAX
+#             if request.headers.get("x-requested-with") == "XMLHttpRequest":
+#                 return JsonResponse({"success": True, "message": "تیکت با موفقیت ارسال شد!"})
+#
+#             return redirect("dashboard")
+#         else:
+#             return JsonResponse({"success": False, "errors": form.errors}, status=400)
+#
+#     else:
+#         form = SupportForm()
+#         return render(request, "index.html", {"form": form})
+
+
+def logout_view(request):
+    logout(request)
+    request.session.flush()
+    return redirect("users:index")
+
+
+def about(request):
+    return render(request, "about.html")
+
+
+def gavanin(request):
+    return render(request, "gavanin.html")
+
+
+def faq(request):
+    return render(request, "faq2.html")
+
+
+def blogs(request):
+    return render(request, "blog-detail.html")
+
+
+def contact_view(request):
+    if request.method == 'POST':
+        form = TicketForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "پیام شما با موفقیت ارسال شد ✅")
+            return redirect('contact')  # یا هر صفحه‌ای که خواستی
+    else:
+        form = TicketForm()
+
+    return render(request, 'contact.html', {'form': form})
+
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from .models import Profile
+
+@login_required
+def profile_edit(request):
+    profile, created = Profile.objects.get_or_create(user=request.user)
+
+    if request.method == "POST":
+
+        profile.first_name = request.POST.get("first_name", "")
+        profile.last_name = request.POST.get("last_name", "")
+        profile.email = request.POST.get("email", "")
+        profile.phone = request.POST.get("phone", "")
+
+        profile.save()
+
+        return redirect("users:profile_edit")
+
+    return render(request, "dashbord.html", {"profile": profile})

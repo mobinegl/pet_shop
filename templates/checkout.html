@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>تسویه حساب | همدم‌شاپ</title>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+        :root {
+            --primary: #ff9800;
+            --primary-light: #ffb74d;
+            --primary-soft: #ffe0b2;
+            --primary-pale: #fff3e0;
+            --accent: #ffc107;
+            --gradient: linear-gradient(
+                    135deg,
+                    #ffb74d 0%,
+                    #ffa726 30%,
+                    #ff9800 100%
+            );
+            --white: #ffffff;
+            --off-white: #fffdf8;
+            --dark: #3e2c0b;
+            --gray: #6b5b3e;
+            --light-gray: #fdf5e6;
+            --shadow-sm: 0 2px 12px rgba(255, 152, 0, 0.08);
+            --shadow-md: 0 8px 32px rgba(255, 152, 0, 0.12);
+            --shadow-lg: 0 20px 50px rgba(255, 152, 0, 0.18);
+            --radius-sm: 14px;
+            --radius-md: 22px;
+            --radius-lg: 30px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "vazir";
+        }
+
+        body {
+            font-family: "vazir";
+            background: var(--off-white);
+            color: var(--dark);
+            direction: rtl;
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(255, 152, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .search-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-pale);
+            color: #a05200;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .search-link:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .btn-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-pale);
+            border-color: var(--primary);
+            color: #a05200;
+            transform: translateY(-2px);
+        }
+
+        .cart-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dark);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 90px 24px 30px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+                transition: right 0.35s ease;
+                z-index: 1000;
+                border-radius: 0 0 0 24px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .btn-login {
+                display: none;
+            }
+        }
+
+        /* CHECKOUT MAIN */
+        .checkout-page {
+            padding: 120px 24px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+        }
+
+        .checkout-form {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #fde8c8;
+        }
+
+        .checkout-form h2 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .form-control {
+            padding: 12px 16px;
+            border: 2px solid #fde8c8;
+            border-radius: 30px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: var(--transition);
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.1);
+        }
+
+        textarea.form-control {
+            border-radius: var(--radius-md);
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Order summary */
+        .order-summary {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #fde8c8;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h2 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f5ebd7;
+        }
+
+        .summary-items {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .summary-items li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .summary-items li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: var(--dark);
+        }
+
+        .summary-row.total {
+            font-weight: 900;
+            font-size: 20px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .place-order-btn {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(255, 152, 0, 0.3);
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .place-order-btn:hover {
+            box-shadow: 0 14px 35px rgba(255, 152, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .back-to-cart {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 70px 24px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo-text {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .footer-brand .logo-text span {
+            color: var(--primary);
+        }
+
+        .footer-brand p {
+            margin-top: 15px;
+            line-height: 1.8;
+            color: #aaa;
+        }
+
+        .footer-heading {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 0;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+
+        @media (max-width: 900px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-form {
+                padding: 1.5rem;
+            }
+
+            .checkout-page {
+                padding: 100px 12px 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-heading::after {
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+
+        @font-face {
+            font-family: "vazir";
+            src: url("/fonts/Vazir.woff2");
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "vazir";
+            src: url("/fonts/Vazir-Bold.woff2");
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "vazir";
+            src: url("/fonts/Vazir-Light.woff2");
+            font-weight: 300;
+            font-style: light;
+        }
+    </style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <a href="{% url 'users:index' %}" class="logo">
+            <i class="fa-solid fa-sun logo-icon"></i>
+            <span class="logo-text">همدم‌ <span>شاپ</span></span>
+        </a>
+        <a href="{% url 'shop:product_list' %}" class="search-link"
+        ><i class="fa-solid fa-magnifying-glass"></i> جستجو</a
+        >
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="nav-link">غذا</a></li>
+            <li><a href="#" class="nav-link">اسباب‌بازی</a></li>
+            <li><a href="#" class="nav-link">لوازم جانبی</a></li>
+            <li><a href="#" class="nav-link">درباره ما</a></li>
+        </ul>
+        <a href="/login" class="btn-login"
+        ><i class="fa-solid fa-user"></i> ورود</a
+        >
+        <div class="cart-group">
+            <a href="{% url 'shop:shopping_cart' %}" class="cart-btn" id="cartToggle">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- CHECKOUT CONTENT -->
+<main class="checkout-page" id="checkoutPage">
+    <!-- dynamically filled -->
+
+    <div class="checkout-grid">
+
+        <!-- فرم اطلاعات ارسال -->
+        <div class="checkout-form">
+            <a href="{% url 'shop:shopping_cart' %}" class="back-to-cart">
+                <i class="fa-solid fa-arrow-right"></i> بازگشت به سبد خرید
+            </a>
+
+            <h2>
+                <i class="fa-solid fa-map-location-dot" style="color:var(--primary);"></i>
+                اطلاعات ارسال
+            </h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>نام و نام خانوادگی *</label>
+                        <input name="full_name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>شماره موبایل *</label>
+                        <input name="phone" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>استان *</label>
+                        <input name="state" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>شهر *</label>
+                        <input name="city" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>آدرس کامل *</label>
+                    <textarea name="address" class="form-control" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>کد پستی</label>
+                    <input name="zip_code" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>یادداشت</label>
+                    <textarea name="notes" class="form-control"></textarea>
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    ثبت سفارش و پرداخت
+                </button>
+            </form>
+        </div>
+
+        <!-- خلاصه سفارش -->
+        <div class="order-summary">
+            <h2>خلاصه سفارش</h2>
+
+            <ul class="summary-items">
+                {% for item in cart_items %}
+                    <li>
+                        <span>
+                            {{ item.product.name }} ({{ item.quantity }} عدد)
+                        </span>
+                        <span>
+                            {{ item.product.price|floatformat:0 }} تومان
+                        </span>
+                    </li>
+                {% empty %}
+                    <li>سبد خرید خالی است</li>
+                {% endfor %}
+            </ul>
+
+            <div class="summary-row">
+                <span>جمع سبد خرید</span>
+                <span>{{ total_price|floatformat:0 }} تومان</span>
+            </div>
+
+            <div class="summary-row">
+                <span>هزینه ارسال</span>
+                <span>35,000 تومان</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>مبلغ قابل پرداخت</span>
+                <span>{{ total_price|add:35000|floatformat:0 }} تومان</span>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo" style="text-decoration: none">
+                <i
+                        class="fa-solid fa-sun logo-icon"
+                        style="color: var(--primary)"
+                ></i>
+                <span class="logo-text">همدم‌ <span>شاپ</span></span>
+            </a>
+            <p>
+                همدم‌شاپ، مقصد اول برای همه چیزهایی که دوست پشمالوی شما نیاز دارد.
+            </p>
+            <div class="social-links">
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-telegram"></i
+                ></a>
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-whatsapp"></i
+                ></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="footer-heading">دسترسی سریع</h4>
+            <ul class="footer-links">
+                <li><a href="#">صفحه اصلی</a></li>
+                <li><a href="#">فروشگاه</a></li>
+                <li><a href="#">وبلاگ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">دسته‌بندی‌ها</h4>
+            <ul class="footer-links">
+                <li><a href="#">غذای سگ</a></li>
+                <li><a href="#">غذای گربه</a></li>
+                <li><a href="#">اسباب‌بازی</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">تماس</h4>
+            <ul class="footer-contact" style="list-style: none; padding: 0">
+                <li>
+                    <i class="fa-solid fa-location-dot"></i><span>تبریز معراج</span>
+                </li>
+                <li><i class="fa-solid fa-phone"></i><span>۰۲۱-۸۸۸۸۸۸۸۸</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۳ همدم‌شاپ. طراحی با ❤️</div>
+</footer>
+
+<script>
+    // Cart data retrieval (same as other pages)
+
+        container.innerHTML = `
+                <div class="checkout-grid">
+                    <div class="checkout-form">
+                        <a href="{% url 'shop:shopping_cart' %}" class="back-to-cart">
+                            <i class="fa-solid fa-arrow-right"></i> بازگشت به سبد خرید
+                        </a>
+                        <h2><i class="fa-solid fa-map-location-dot" style="color:var(--primary);"></i> اطلاعات ارسال</h2>
+                        <form id="checkoutForm" onsubmit="handleSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullname">نام و نام خانوادگی *</label>
+                                    <input type="text" id="fullname" class="form-control" placeholder="مثلاً سارا محمدی" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">شماره موبایل *</label>
+                                    <input type="tel" id="phone" class="form-control" placeholder="09123456789" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="province">استان *</label>
+                                    <select id="province" class="form-control" required>
+                                        <option value="">انتخاب استان</option>
+                                        <option value="تهران">تهران</option>
+                                        <option value="اصفهان">اصفهان</option>
+                                        <option value="خراسان رضوی">خراسان رضوی</option>
+                                        <option value="فارس">فارس</option>
+                                        <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">شهر *</label>
+                                    <input type="text" id="city" class="form-control" placeholder="تهران" required>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label for="address">آدرس کامل *</label>
+                                <textarea id="address" class="form-control" placeholder="خیابان، کوچه، پلاک، واحد" required></textarea>
+                            </div>
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label for="postalCode">کد پستی</label>
+                                <input type="text" id="postalCode" class="form-control" placeholder="1234567890" maxlength="10">
+                            </div>
+                            <div class="form-group" style="margin-bottom:20px;">
+                                <label for="notes">یادداشت سفارش (اختیاری)</label>
+                                <textarea id="notes" class="form-control" placeholder="توضیحات اضافی برای سفارش..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="place-order-btn">
+                                <i class="fa-solid fa-check-circle"></i> ثبت سفارش و پرداخت
+                            </button>
+                        </form>
+                    </div>
+                    <div class="order-summary">
+                        <h2>خلاصه سفارش</h2>
+                        <ul class="summary-items">
+                            ${itemsListHtml}
+                        </ul>
+                        <div class="summary-row">
+                            <span>جمع سبد خرید</span>
+                            <span>${subtotal.toLocaleString()} تومان</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>هزینه ارسال</span>
+                            <span>${shipping.toLocaleString()} تومان</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>مبلغ قابل پرداخت</span>
+                            <span>${total.toLocaleString()} تومان</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const fullname = document.getElementById("fullname").value;
+        const phone = document.getElementById("phone").value;
+        // In a real app, you'd send data to server.
+        alert(`سفارش ${fullname} با موفقیت ثبت شد. (شبیه‌سازی)`);
+        // Optionally clear cart
+        localStorage.removeItem("petCartSun");
+        window.location.href = "/";
+    }
+
+    // Mobile menu
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+
+    function openMobileMenu() {
+        navLinks.classList.add("active");
+        mobileOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeMobileMenu() {
+        navLinks.classList.remove("active");
+        mobileOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    hamburger.addEventListener("click", () => {
+        navLinks.classList.contains("active")
+            ? closeMobileMenu()
+            : openMobileMenu();
+    });
+    mobileOverlay.addEventListener("click", closeMobileMenu);
+    document.querySelectorAll(".nav-link").forEach((link) =>
+        link.addEventListener("click", () => {
+            if (navLinks.classList.contains("active")) closeMobileMenu();
+        }),
+    );
+
+    // Init
+
+    updateCartBadge();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1213 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>۵ غذای ممنوعه برای سگ‌ها | وبلاگ همدم‌شاپ</title>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+        :root {
+            --primary: #ff9800;
+            --primary-light: #ffb74d;
+            --primary-soft: #ffe0b2;
+            --primary-pale: #fff3e0;
+            --accent: #ffc107;
+            --gradient: linear-gradient(
+                    135deg,
+                    #ffb74d 0%,
+                    #ffa726 30%,
+                    #ff9800 100%
+            );
+            --white: #ffffff;
+            --off-white: #fffdf8;
+            --dark: #3e2c0b;
+            --gray: #6b5b3e;
+            --light-gray: #fdf5e6;
+            --shadow-sm: 0 2px 12px rgba(255, 152, 0, 0.08);
+            --shadow-md: 0 8px 32px rgba(255, 152, 0, 0.12);
+            --shadow-lg: 0 20px 50px rgba(255, 152, 0, 0.18);
+            --radius-sm: 14px;
+            --radius-md: 22px;
+            --radius-lg: 30px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'vazir';
+        }
+
+        body {
+            font-family: 'vazir';
+            background: var(--off-white);
+            color: var(--dark);
+            direction: rtl;
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER (same as index) */
+        .header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid rgba(255, 152, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .search-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-pale);
+            color: #a05200;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .search-link:hover {
+            background: var(--primary-light);
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .btn-login {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-login:hover {
+            background: var(--primary-pale);
+            border-color: var(--primary);
+            color: #a05200;
+            transform: translateY(-2px);
+        }
+
+        .cart-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dark);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-pale);
+            color: var(--primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* Mobile */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                padding: 90px 24px 30px;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+                transition: right 0.35s ease;
+                z-index: 1000;
+                border-radius: 0 0 0 24px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .btn-login {
+                display: none;
+            }
+
+            /* hidden on mobile, you can add it inside the drawer */
+        }
+
+        /* Cart panel (same as before) */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 380px;
+            max-width: 85vw;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            transition: left 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0 24px 24px 0;
+        }
+
+        .cart-panel.open {
+            left: 0;
+        }
+
+        .cart-panel-header {
+            padding: 20px;
+            border-bottom: 1px solid #f5ebd7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-panel-header h3 {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #fdf5e6;
+        }
+
+        .cart-item-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 15px;
+            margin: 4px 0;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background: #fff3e0;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #c44;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cart-total {
+            padding: 20px;
+            border-top: 1px solid #f5ebd7;
+            font-weight: 800;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px 20px;
+        }
+
+        .cart-btn-action {
+            flex: 1;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .cart-btn-detail {
+            background: #fff3e0;
+            color: #a05200;
+        }
+
+        .cart-btn-detail:hover {
+            background: #ffe0b2;
+        }
+
+        .cart-btn-checkout {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(255, 152, 0, 0.3);
+        }
+
+        .cart-btn-checkout:hover {
+            box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--gray);
+            padding: 40px 0;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Blog detail */
+        .blog-detail {
+            max-width: 900px;
+            margin: 110px auto 40px;
+            padding: 0 24px;
+        }
+
+        .blog-detail-inner {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #fde8c8;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--gray);
+            flex-wrap: wrap;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blog-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .blog-featured-img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            margin-bottom: 25px;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-content blockquote {
+            background: var(--primary-pale);
+            border-right: 4px solid var(--primary);
+            padding: 16px 20px;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: #a05200;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: #fffdf5;
+            border-radius: var(--radius-md);
+            border: 1px solid #fde8c8;
+            margin: 30px 0;
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-pale);
+        }
+
+        .author-info h4 {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .comments-section {
+            margin-top: 40px;
+        }
+
+        .comments-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .comment {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #fde8c8;
+        }
+
+        .comment-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--primary-pale);
+        }
+
+        .comment-details {
+            flex: 1;
+        }
+
+        .comment-details h5 {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .comment-date {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .comment-form {
+            margin-top: 30px;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            border: 2px solid #fde8c8;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.1);
+        }
+
+        .comment-form button {
+            margin-top: 10px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .comment-form button:hover {
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Footer (same as index) */
+        .footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 70px 24px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo-text {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .footer-brand .logo-text span {
+            color: var(--primary);
+        }
+
+        .footer-brand p {
+            margin-top: 15px;
+            line-height: 1.8;
+            color: #aaa;
+        }
+
+        .footer-heading {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+
+        .footer-contact i {
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 0;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .blog-detail {
+                margin-top: 90px;
+            }
+
+            .blog-detail-inner {
+                padding: 1.5rem;
+            }
+
+            .blog-title {
+                font-size: 1.6rem;
+            }
+
+            .author-box {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-detail {
+                padding: 0 12px;
+            }
+
+            .blog-detail-inner {
+                padding: 1rem;
+            }
+
+            .blog-title {
+                font-size: 1.4rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-heading::after {
+                right: 50%;
+                transform: translateX(50%);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @font-face {
+            font-family: "vazir";
+            src: url("{% static '/fonts/Vazir.woff2' %}");
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "vazir";
+            src: url("{% static '/fonts/Vazir-Bold.woff2' %}");
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "vazir";
+            src: url("{% static '/fonts/Vazir-Light.woff2' %}");
+            font-weight: 300;
+            font-style: light;
+        }
+    </style>
+</head>
+<body>
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-sun logo-icon"></i>
+            <span class="logo-text">همدم‌ <span>شاپ</span></span>
+        </a>
+        <a href="/search" class="search-link"
+        ><i class="fa-solid fa-magnifying-glass"></i> جستجو</a
+        >
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="nav-link">غذا</a></li>
+            <li><a href="#" class="nav-link">اسباب‌بازی</a></li>
+            <li><a href="#" class="nav-link">لوازم جانبی</a></li>
+            <li><a href="#" class="nav-link active">وبلاگ</a></li>
+        </ul>
+        <a href="/login" class="btn-login"
+        ><i class="fa-solid fa-user"></i> ورود</a
+        >
+        <div class="cart-group">
+            <button class="cart-btn" id="cartToggle">
+                <i class="fa-solid fa-cart-shopping"></i
+                ><span class="cart-badge" id="cartBadge">0</span>
+            </button>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="overlay" id="overlay"></div>
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-panel-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> سبد خرید</h3>
+        <button class="close-cart" id="closeCart">
+            <i class="fa-solid fa-times"></i>
+        </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">مجموع: ۰ تومان</div>
+    <div class="cart-actions">
+        <a href="/cart" class="cart-btn-action cart-btn-detail"
+        ><i class="fa-solid fa-basket-shopping"></i> سبد خرید</a
+        >
+        <a href="/checkout" class="cart-btn-action cart-btn-checkout"
+        ><i class="fa-solid fa-credit-card"></i> تسویه حساب</a
+        >
+    </div>
+</div>
+
+<!-- BLOG DETAIL -->
+<main class="blog-detail">
+    <article class="blog-detail-inner">
+        <div class="blog-meta">
+            <span><i class="fa-solid fa-calendar"></i> ۱۵ فروردین ۱۴۰۳</span>
+            <span><i class="fa-solid fa-user"></i> سارا محمدی</span>
+            <span><i class="fa-solid fa-folder"></i> تغذیه</span>
+        </div>
+        <h1 class="blog-title">۵ غذای ممنوعه که هرگز نباید به سگ خود بدهید</h1>
+        <img
+                src="{% static '/img/blog/1.jpg' %}"
+                class="blog-featured-img"
+                alt="غذای ممنوعه سگ"
+        />
+        <div class="blog-content">
+            <p>
+                سگ‌ها اعضای خانواده ما هستند، اما دستگاه گوارش آن‌ها با انسان بسیار
+                متفاوت است. برخی از غذاهایی که برای ما بی‌خطر هستند، می‌توانند برای
+                سگ‌ها سمی و حتی کشنده باشند. در این مقاله ۵ غذای خطرناک را بررسی
+                می‌کنیم.
+            </p>
+
+            <h3>۱. شکلات</h3>
+            <p>
+                شکلات حاوی ماده‌ای به نام تئوبرومین است که سگ‌ها نمی‌توانند آن را
+                متابولیزه کنند. حتی مقدار کمی شکلات تلخ می‌تواند باعث استفراغ،
+                اسهال، تشنج و در موارد شدید مرگ شود.
+            </p>
+
+            <h3>۲. انگور و کشمش</h3>
+            <p>
+                مصرف انگور یا کشمش می‌تواند منجر به نارسایی حاد کلیه در سگ‌ها شود.
+                علائم شامل بی‌حالی، کاهش اشتها و استفراغ است.
+            </p>
+
+            <blockquote>
+                «همیشه خوراکی‌ها را دور از دسترس سگ خود نگه دارید، به‌ویژه در
+                مهمانی‌ها و تعطیلات.»
+            </blockquote>
+
+            <h3>۳. پیاز و سیر</h3>
+            <p>
+                این مواد غذایی (چه خام، چه پخته) حاوی ترکیبات گوگردی هستند که به
+                گلبول‌های قرمز سگ آسیب می‌زنند و باعث کم‌خونی می‌شوند.
+            </p>
+
+            <h3>۴. آووکادو</h3>
+            <p>
+                آووکادو حاوی ماده‌ای به نام پرسین است که می‌تواند باعث مشکلات تنفسی،
+                تجمع مایع در قفسه سینه و حتی مرگ شود.
+            </p>
+
+            <h3>۵. شیرین‌کننده زایلیتول</h3>
+            <p>
+                زایلیتول که در آدامس‌های بدون قند، آب‌نبات و برخی کره‌های
+                بادام‌زمینی وجود دارد، باعث افت شدید قند خون و آسیب کبدی می‌شود.
+            </p>
+
+            <p>
+                اگر سگ شما به‌طور تصادفی هر یک از این مواد را خورد، فوراً با دامپزشک
+                تماس بگیرید. همیشه غذای مخصوص سگ را از فروشگاه‌های معتبر مانند
+                همدم‌شاپ تهیه کنید.
+            </p>
+        </div>
+
+        <!-- Author box -->
+        <div class="author-box">
+            <img
+                    src="{% static '/img/avatar/avatar-w.jpg' %}"
+                    class="author-avatar"
+                    alt="سارا محمدی"
+            />
+            <div class="author-info">
+                <h4>سارا محمدی</h4>
+                <p>کارشناس تغذیه حیوانات خانگی | نویسنده وبلاگ همدم‌شاپ</p>
+            </div>
+        </div>
+
+        <!-- Comments section -->
+        <div class="comments-section">
+            <h3>نظرات (۳)</h3>
+            <div class="comment">
+                <img
+                        src="{% static '/img/avatar/avatar.jpg' %}"
+                        class="comment-avatar"
+                        alt="کاربر"
+                />
+                <div class="comment-details">
+                    <h5>علی رضایی</h5>
+                    <div class="comment-date">۱۶ فروردین ۱۴۰۳</div>
+                    <p class="comment-text">
+                        بسیار مفید بود. نمی‌دانستم انگور تا این حد خطرناکه. ممنون.
+                    </p>
+                </div>
+            </div>
+            <div class="comment">
+                <img
+                        src="{% static '/img/avatar/avatar.jpg' %}"
+                        class="comment-avatar"
+                        alt="کاربر"
+                />
+                <div class="comment-details">
+                    <h5>مریم کاظمی</h5>
+                    <div class="comment-date">۱۷ فروردین ۱۴۰۳</div>
+                    <p class="comment-text">
+                        لطفاً مقاله‌ای هم در مورد غذاهای مفید برای سگ‌ها بنویسید.
+                    </p>
+                </div>
+            </div>
+            <div class="comment">
+                <img
+                        src="{% static '/img/avatar/avatar.jpg' %}"
+                        class="comment-avatar"
+                        alt="کاربر"
+                />
+                <div class="comment-details">
+                    <h5>نیما احمدی</h5>
+                    <div class="comment-date">۱۸ فروردین ۱۴۰۳</div>
+                    <p class="comment-text">
+                        خیلی عالی. من قبلاً به سگم شکلات داده بودم، الان می‌فهمم چقدر
+                        خطرناک بوده.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comment form -->
+            <div class="comment-form">
+                <h4>دیدگاه خود را بنویسید</h4>
+                <textarea placeholder="نظرتان را اینجا بنویسید..."></textarea>
+                <button type="submit">ارسال نظر</button>
+            </div>
+        </div>
+    </article>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo" style="text-decoration: none">
+                <i
+                        class="fa-solid fa-sun logo-icon"
+                        style="color: var(--primary)"
+                ></i>
+                <a href="{% url 'users:index' %}" class="logo-text">
+                    همدم‌ <span>شاپ</span>
+                </a>
+
+
+            </a>
+            <p>
+                همدم‌شاپ، مقصد اول برای همه چیزهایی که دوست پشمالوی شما نیاز دارد.
+            </p>
+            <div class="social-links">
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-telegram"></i
+                ></a>
+                <a href="#" class="social-link"
+                ><i class="fa-brands fa-whatsapp"></i
+                ></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="footer-heading">دسترسی سریع</h4>
+            <ul class="footer-links">
+                <li><a href="#">صفحه اصلی</a></li>
+                <li><a href="#">فروشگاه</a></li>
+                <li><a href="#">وبلاگ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">دسته‌بندی‌ها</h4>
+            <ul class="footer-links">
+                <li><a href="#">غذای سگ</a></li>
+                <li><a href="#">غذای گربه</a></li>
+                <li><a href="#">اسباب‌بازی</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-heading">تماس</h4>
+            <ul class="footer-contact" style="list-style: none; padding: 0">
+                <li>
+                    <i class="fa-solid fa-location-dot"></i><span>تبریز معراج</span>
+                </li>
+                <li><i class="fa-solid fa-phone"></i><span>۰۲۱-۸۸۸۸۸۸۸۸</span></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۳ همدم‌شاپ. طراحی با ❤️</div>
+</footer>
+
+<script>
+    // Cart logic (same as before)
+    let cart = [];
+
+    function saveCart() {
+        localStorage.setItem("petCartSun", JSON.stringify(cart));
+    }
+
+    function loadCart() {
+        const saved = localStorage.getItem("petCartSun");
+        if (saved) cart = JSON.parse(saved);
+    }
+
+    function updateCartUI() {
+        const container = document.getElementById("cartItems");
+        const badge = document.getElementById("cartBadge");
+        const totalEl = document.getElementById("cartTotal");
+        const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+        badge.textContent = totalItems;
+        if (cart.length === 0) {
+            container.innerHTML =
+                '<div class="empty-cart"><i class="fa-solid fa-cart-shopping" style="font-size:40px;opacity:0.3;"></i><p>سبد خرید خالیه!</p></div>';
+            totalEl.innerHTML = "مجموع: ۰ تومان";
+            return;
+        }
+        let html = "";
+        let total = 0;
+        cart.forEach((item) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            html += `
+                    <div class="cart-item">
+                        <img src="${item.img || "{% static '/img/placeholder/place-holder.png' %}"}" class="cart-item-img" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toLocaleString()} تومان</div>
+                            <div class="qty-control">
+                                <button class="qty-btn" data-id="${item.id}" data-action="decrease">−</button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" data-id="${item.id}" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-btn" data-id="${item.id}" data-action="remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+        totalEl.innerHTML = `مجموع: ${total.toLocaleString()} تومان`;
+    }
+
+    function addFromButton(btn) {
+        const id = parseInt(btn.dataset.id);
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price);
+        const img = btn.dataset.img;
+        const existing = cart.find((i) => i.id === id);
+        if (existing) existing.quantity++;
+        else cart.push({id, name, price, img, quantity: 1});
+        saveCart();
+        updateCartUI();
+    }
+
+    function cartAction(e) {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const id = parseInt(btn.dataset.id);
+        const action = btn.dataset.action;
+        if (!id || !action) return;
+        const item = cart.find((i) => i.id === id);
+        if (!item) return;
+        if (action === "increase") item.quantity++;
+        else if (action === "decrease") {
+            if (item.quantity > 1) item.quantity--;
+            else cart = cart.filter((i) => i.id !== id);
+        } else if (action === "remove") cart = cart.filter((i) => i.id !== id);
+        saveCart();
+        updateCartUI();
+    }
+
+    // Mobile menu
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+
+    function openMobileMenu() {
+        navLinks.classList.add("active");
+        mobileOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeMobileMenu() {
+        navLinks.classList.remove("active");
+        mobileOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    hamburger.addEventListener("click", () => {
+        navLinks.classList.contains("active")
+            ? closeMobileMenu()
+            : openMobileMenu();
+    });
+    mobileOverlay.addEventListener("click", closeMobileMenu);
+    document.querySelectorAll(".nav-link").forEach((link) =>
+        link.addEventListener("click", () => {
+            if (navLinks.classList.contains("active")) closeMobileMenu();
+        }),
+    );
+
+    // Cart toggle
+    document.addEventListener("click", function (e) {
+        if (e.target.closest("#cartToggle")) {
+            document.getElementById("cartPanel").classList.add("open");
+            document.getElementById("overlay").classList.add("active");
+        }
+        if (e.target.closest("#closeCart") || e.target.closest("#overlay")) {
+            document.getElementById("cartPanel").classList.remove("open");
+            document.getElementById("overlay").classList.remove("active");
+        }
+        if (e.target.classList.contains("btn-add")) {
+            e.preventDefault();
+            addFromButton(e.target);
+        }
+        cartAction(e);
+    });
+
+    loadCart();
+    updateCartUI();
+</script>
+</body>
+</html>
